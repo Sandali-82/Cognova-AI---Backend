@@ -7,6 +7,7 @@
 AI-powered study assistant backend built with Django, PostgreSQL (pgvector), and the Google Gemini API.
 
 **Live demo:** https://cognova-ai-frontend.onrender.com
+
 **Frontend repository:** https://github.com/Sandali-82/cognova-ai-frontend
 
 > The backend runs on a free Render instance, so the first request after a period of inactivity can take up to a minute while the service wakes up.
