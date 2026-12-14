@@ -6,3 +6,5 @@ pytest-timeout
 Django==6.1.4
 certifi==2026.11.20
 pypdf==7.3.1
+djangorestframework==3.18.3
+pyasn1==0.6.5
