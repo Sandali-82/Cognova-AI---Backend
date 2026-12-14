@@ -3,7 +3,11 @@ from rest_framework.response import Response
 from apps.documents.models import Document
 from .models import Quiz, QuizQuestion, QuizAttempt
 from .serializers import QuizSerializer, QuizAttemptSerializer
+import logging
+
 from .services import generate_quiz_questions
+
+logger = logging.getLogger(__name__)
 
 
 class GenerateQuizView(views.APIView):
@@ -20,8 +24,9 @@ class GenerateQuizView(views.APIView):
 
         try:
             questions_data = generate_quiz_questions(document.extracted_text)
-        except Exception as e:
-            return Response({"error": f"Quiz generation failed: {str(e)}"}, status=status.HTTP_502_BAD_GATEWAY)
+        except Exception:
+            logger.exception("Quiz generation failed for document %s", document_id)
+            return Response({"error": "Quiz generation failed. Please try again."}, status=status.HTTP_502_BAD_GATEWAY)
 
         quiz = Quiz.objects.create(document=document, title=f"Quiz - {document.title}")
 
