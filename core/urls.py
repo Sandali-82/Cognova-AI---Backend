@@ -22,12 +22,15 @@ from dj_rest_auth.views import LogoutView
 from dj_rest_auth.registration.views import VerifyEmailView
 from core.views import NoCsrfRegisterView, NoCsrfLoginView
 from core.views import health
+from core.password_reset import PasswordResetRequestView, PasswordResetConfirmView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),
     path('api/auth/register/', NoCsrfRegisterView.as_view(), name='rest_register'),
     path('api/health/', health, name='health'),
+    path('api/auth/password/reset/', PasswordResetRequestView.as_view(), name='api_password_reset'),
+    path('api/auth/password/reset/confirm/', PasswordResetConfirmView.as_view(), name='api_password_reset_confirm'),
     path('api/auth/login/', NoCsrfLoginView.as_view(), name='rest_login'),
     path('api/auth/logout/', LogoutView.as_view(), name='rest_logout'),
     path('api/auth/registration/account-confirm-email/', VerifyEmailView.as_view(), name='account_confirm_email'),
