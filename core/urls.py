@@ -23,6 +23,7 @@ from dj_rest_auth.registration.views import VerifyEmailView
 from core.views import NoCsrfRegisterView, NoCsrfLoginView
 from core.views import health
 from core.password_reset import PasswordResetRequestView, PasswordResetConfirmView
+from core.profile import ProfileView, ChangePasswordView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -41,4 +42,6 @@ urlpatterns = [
     path('api/', include('apps.rag_chat.urls')),
     path('api/token/', obtain_auth_token),
     path('api/auth/token/', CurrentUserTokenView.as_view(), name='current-user-token'),
+    path('api/profile/', ProfileView.as_view(), name='profile'),
+    path('api/profile/change-password/', ChangePasswordView.as_view(), name='profile_change_password'),
 ]
